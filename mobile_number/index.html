@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Number Validator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #53a911a8, #fad0c4);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #d63384;
+            font-size: 28px;
+        }
+
+        .input-group {
+            margin: 30px 0;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            font-size: 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #d63384;
+            box-shadow: 0 0 12px rgba(214, 51, 132, 0.3);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            min-height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .valid {
+            color: #28a745;
+        }
+
+        .invalid {
+            color: #dc3545;
+        }
+
+        .icon {
+            font-size: 24px;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mobile Number Validator</h1>
+        
+        <div class="input-group">
+            <label for="mobile">Enter Mobile Number</label>
+            <input type="text" id="mobile" placeholder="e.g., 9876543210" maxlength="10">
+        </div>
+        
+        <div class="feedback" id="feedback"></div>
+        
+        <footer>Validates 10-digit mobile numbers (no spaces/special chars)</footer>
+    </div>
+
+    <script>
+        const mobileInput = document.getElementById('mobile');
+        const feedback = document.getElementById('feedback');
+
+        function validateMobile() {
+            const number = mobileInput.value.trim();
+            const regex = /^\d{10}$/; // Exactly 10 digits
+
+            if (number === '') {
+                feedback.innerHTML = '';
+                mobileInput.style.borderColor = '#ddd';
+                return;
+            }
+
+            if (regex.test(number)) {
+                feedback.innerHTML = '<span class="icon">✓</span> <span class="valid">Valid Mobile Number!</span>';
+                mobileInput.style.borderColor = '#28a745';
+            } else {
+                feedback.innerHTML = '<span class="icon">✗</span> <span class="invalid">Invalid! Must be exactly 10 digits.</span>';
+                mobileInput.style.borderColor = '#dc3545';
+            }
+        }
+
+        mobileInput.addEventListener('input', validateMobile);
+
+        validateMobile();
+    </script>
+</body>
+</html>

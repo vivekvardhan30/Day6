@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>BMI Calculator</h1>
+        <p>Smart Health Indicator</p>
+      </header>
+
+      <div class="content">
+        <!-- INPUT CARD -->
+        <div class="input-card">
+          <h2 class="details">Your Details</h2>
+
+          <div class="gender">
+            <label class="gender-option">
+              <input type="radio" name="gender" value="male" checked />
+              <span>♂ Male</span>
+            </label>
+
+            <label class="gender-option">
+              <input type="radio" name="gender" value="female" />
+              <span>♀ Female</span>
+            </label>
+          </div>
+
+          <div class="inputs">
+            <input type="number" id="height" placeholder="Height (cm)" />
+            <input type="number" id="weight" placeholder="Weight (kg)" />
+            <input type="number" id="age" placeholder="Age" />
+          </div>
+
+          <div class="btn">
+              <button onclick="calculateBMI()">Calculate BMI</button>
+          </div>
+        </div>
+
+        <!-- RESULT CARD -->
+        <div class="result-card" id="resultBox">
+          <img id="bodyImage" alt="Body Type" />
+          <h2>BMI Result</h2>
+          <div class="bmi-value" id="bmiValue">0.0</div>
+          <div class="bmi-category" id="bmiCategory"></div>
+          <p class="bmi-advice" id="bmiAdvice"></p>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <section class="table-section">
+        <h2>BMI Classification</h2>
+        <table>
+          <tr>
+            <th>Category</th>
+            <th>BMI (kg/m²)</th>
+          </tr>
+          <tr id="under">
+            <td>Underweight</td>
+            <td>&lt; 18.5</td>
+          </tr>
+          <tr id="normal">
+            <td>Normal</td>
+            <td>18.5 – 24.9</td>
+          </tr>
+          <tr id="over">
+            <td>Overweight</td>
+            <td>25 – 29.9</td>
+          </tr>
+          <tr id="obese">
+            <td>Obesity II</td>
+            <td>30 – 39.9</td>
+          </tr>
+          <tr id="extreme">
+            <td>Obesity III</td>
+            <td>&gt; 40</td>
+          </tr>
+        </table>
+      </section>
+
+      <footer>Responsive BMI Health App</footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
